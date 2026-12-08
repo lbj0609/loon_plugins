@@ -1,5 +1,5 @@
 #!name = Spotify 外部歌词（网易云优先，QQ 兜底）
-#!desc = 网易云音乐优先、QQ 音乐兜底；仅替换精确匹配的同步歌词，失败时保留 Spotify 官方歌词。
+#!desc = 网易云音乐优先、QQ 音乐兜底；仅处理 Spotify track 歌词 JSON 响应；网易云优先、QQ 兜底，失败时保留官方歌词。
 #!author = lbj0609
 #!homepage = https://github.com/lbj0609/loon_plugins
 #!tag = Spotify, Lyrics, NetEase, QQ Music
@@ -11,4 +11,4 @@
 hostname = spclient.wg.spotify.com, *.spclient.spotify.com, open.spotify.com
 
 [Script]
-http-response ^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\/[A-Za-z0-9]{22}\?(?:[^#]*&)?format=json(?:&|$) script-path=https://raw.githubusercontent.com/lbj0609/loon_plugins/main/scripts/spotify-external-lyrics.js, requires-body=true, timeout=20, tag=Spotify 外部歌词（网易云优先，QQ 兜底）
+http-response ^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\/[A-Za-z0-9]{22}(?:\?|$) script-path=https://raw.githubusercontent.com/lbj0609/loon_plugins/main/scripts/spotify-external-lyrics.js, requires-body=true, timeout=20, tag=Spotify 外部歌词（网易云优先，QQ 兜底）
