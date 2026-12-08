@@ -9,7 +9,12 @@
  * - Replace only the lyrics object; preserve the original response envelope.
  */
 
-const originalBody = $response.body;
+let originalBody = null;
+try {
+  originalBody = $response.body;
+} catch (_) {
+  // A body decoding error must not prevent the original Spotify response from passing through.
+}
 const requestUrl = ($request && $request.url) || "";
 let finished = false;
 
