@@ -20,7 +20,13 @@ function log(message) {
 function finish(body) {
   if (finished) return;
   finished = true;
-  $done({ body: body == null ? originalBody : body });
+  // No replacement body means pass the untouched Spotify response through.
+  // Never write $response.body back: Loon may fail to UTF-8-decode binary/compressed bodies.
+  if (body == null) {
+    $done({});
+    return;
+  }
+  $done({ body: body });
 }
 
 function safeJson(value) {
@@ -198,16 +204,16 @@ function tryQQ(title, artist, original) {
   const searchUrl = "https://u.y.qq.com/cgi-bin/musicu.fcg?data=" +
     encodeURIComponent(JSON.stringify(payload));
   get(searchUrl, function (error, body) {
-    if (error) { log("QQ 搜索请求失败"); finish(originalBody); return; }
+    if (error) { log("QQ 搜索请求失败"); finish(); return; }
     const data = safeJson(body);
     const song = findQQSong(data, title, artist);
-    if (!song) { log("QQ 未找到精确匹配歌曲"); finish(originalBody); return; }
+    if (!song) { log("QQ 未找到精确匹配歌曲"); finish(); return; }
 
     const lyricUrl = "https://c.y.qq.com/lyric/fcgi-bin/fcg_query_lyric_new.fcg" +
       "?format=json&nobase64=1&songmid=" + encodeURIComponent(song.songmid) +
       "&songid=" + encodeURIComponent(song.songid || "");
     get(lyricUrl, function (lyricError, lyricBody) {
-      if (lyricError) { log("QQ 歌词请求失败"); finish(originalBody); return; }
+      if (lyricError) { log("QQ 歌词请求失败"); finish(); return; }
       let lyricData = safeJson(lyricBody);
       if (!lyricData) {
         const jsonp = lyricBody.match(/^[^(]*\(([\s\S]*)\)\s*;?$/);
@@ -217,7 +223,7 @@ function tryQQ(title, artist, original) {
       if (!lyric || !installLyrics(original, lyric, "QQ Music",
           song.songmid || song.songid, "und")) {
         log("QQ 未返回可用同步歌词");
-        finish(originalBody);
+        finish();
       }
     }, { "Referer": "https://y.qq.com/" });
   }, { "Referer": "https://y.qq.com/" });
@@ -254,14 +260,15 @@ function handle() {
   );
   if (!endpoint) {
     log("脚本已触发，但 URL 不符合 track 歌词路径：" + requestUrl);
-    finish(originalBody);
+    finish();
     return;
   }
   log("已捕获 Spotify track 歌词请求：" + requestUrl);
 
   const original = safeJson(originalBody);
   if (!original || !original.lyrics || typeof original.lyrics !== "object") {
-    finish(originalBody);
+    log("Spotify 响应正文无法安全解析为歌词 JSON，原样透传官方响应");
+    finish();
     return;
   }
 
@@ -270,11 +277,11 @@ function handle() {
     encodeURIComponent("https://open.spotify.com/track/" + trackId);
 
   get(oembedUrl, function (metaError, metaBody) {
-    if (metaError) { log("Spotify oEmbed 请求失败"); finish(originalBody); return; }
+    if (metaError) { log("Spotify oEmbed 请求失败"); finish(); return; }
     const meta = safeJson(metaBody);
     if (!meta || !meta.title) {
       log("Spotify oEmbed 未返回曲名");
-      finish(originalBody);
+      finish();
       return;
     }
 
@@ -283,7 +290,7 @@ function handle() {
       const artist = !embedError ? extractSpotifyArtist(embedBody) : "";
       if (!artist) {
         log("无法从 Spotify 曲目页提取艺人，安全放弃外部替换");
-        finish(originalBody);
+        finish();
         return;
       }
       log("识别歌曲：" + meta.title + " - " + artist);
@@ -296,5 +303,5 @@ try {
   handle();
 } catch (error) {
   log("脚本异常，保留 Spotify 原始歌词");
-  finish(originalBody);
+  finish();
 }
