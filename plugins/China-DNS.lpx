@@ -313,3 +313,112 @@ static.max-c.com = server:https://223.5.5.5/dns-query
 imgheybox.max-c.com = server:https://223.5.5.5/dns-query
 mlvbdc.live.tlivesource.com = server:https://223.5.5.5/dns-query
 api.io.mi.com = server:https://223.5.5.5/dns-query
+# ============================================================
+# 补充覆盖：国内常用平台、手机厂商、资讯、搜索及公共服务
+# 以下仅加入可明确归属且常见的注册域名；不对第三方 CDN 做无依据泛匹配。
+# ============================================================
+
+# 微信生态（补齐 wechat.com；QQ 生态 CDN / 云服务）
+wechat.com = server:https://223.5.5.5/dns-query
+*.wechat.com = server:https://223.5.5.5/dns-query
+qcloud.com = server:https://223.5.5.5/dns-query
+*.qcloud.com = server:https://223.5.5.5/dns-query
+myqcloud.com = server:https://223.5.5.5/dns-query
+*.myqcloud.com = server:https://223.5.5.5/dns-query
+qcloudcdn.com = server:https://223.5.5.5/dns-query
+*.qcloudcdn.com = server:https://223.5.5.5/dns-query
+qcloudteo.com = server:https://223.5.5.5/dns-query
+*.qcloudteo.com = server:https://223.5.5.5/dns-query
+cdn-go.cn = server:https://223.5.5.5/dns-query
+*.cdn-go.cn = server:https://223.5.5.5/dns-query
+idqqimg.com = server:https://223.5.5.5/dns-query
+*.idqqimg.com = server:https://223.5.5.5/dns-query
+qlogo.cn = server:https://223.5.5.5/dns-query
+*.qlogo.cn = server:https://223.5.5.5/dns-query
+gtimg.cn = server:https://223.5.5.5/dns-query
+*.gtimg.cn = server:https://223.5.5.5/dns-query
+rumt-zh.com = server:https://223.5.5.5/dns-query
+*.rumt-zh.com = server:https://223.5.5.5/dns-query
+
+# 手机厂商 / 设备云服务
+mi.com = server:https://223.5.5.5/dns-query
+*.mi.com = server:https://223.5.5.5/dns-query
+xiaomi.com = server:https://223.5.5.5/dns-query
+*.xiaomi.com = server:https://223.5.5.5/dns-query
+huawei.com = server:https://223.5.5.5/dns-query
+*.huawei.com = server:https://223.5.5.5/dns-query
+huaweicloud.com = server:https://223.5.5.5/dns-query
+*.huaweicloud.com = server:https://223.5.5.5/dns-query
+oppo.com = server:https://223.5.5.5/dns-query
+*.oppo.com = server:https://223.5.5.5/dns-query
+heytap.com = server:https://223.5.5.5/dns-query
+*.heytap.com = server:https://223.5.5.5/dns-query
+vivo.com = server:https://223.5.5.5/dns-query
+*.vivo.com = server:https://223.5.5.5/dns-query
+
+# 资讯 / 门户 / 社区 / 搜索
+163.com = server:https://223.5.5.5/dns-query
+*.163.com = server:https://223.5.5.5/dns-query
+126.com = server:https://223.5.5.5/dns-query
+*.126.com = server:https://223.5.5.5/dns-query
+126.net = server:https://223.5.5.5/dns-query
+*.126.net = server:https://223.5.5.5/dns-query
+sohu.com = server:https://223.5.5.5/dns-query
+*.sohu.com = server:https://223.5.5.5/dns-query
+sina.com.cn = server:https://223.5.5.5/dns-query
+*.sina.com.cn = server:https://223.5.5.5/dns-query
+sinaimg.cn = server:https://223.5.5.5/dns-query
+*.sinaimg.cn = server:https://223.5.5.5/dns-query
+zhihu.com = server:https://223.5.5.5/dns-query
+*.zhihu.com = server:https://223.5.5.5/dns-query
+zhimg.com = server:https://223.5.5.5/dns-query
+*.zhimg.com = server:https://223.5.5.5/dns-query
+thepaper.cn = server:https://223.5.5.5/dns-query
+xinhuanet.com = server:https://223.5.5.5/dns-query
+*.xinhuanet.com = server:https://223.5.5.5/dns-query
+people.com.cn = server:https://223.5.5.5/dns-query
+*.people.com.cn = server:https://223.5.5.5/dns-query
+cctv.com = server:https://223.5.5.5/dns-query
+*.cctv.com = server:https://223.5.5.5/dns-query
+cntv.cn = server:https://223.5.5.5/dns-query
+chinadaily.com.cn = server:https://223.5.5.5/dns-query
+chinanews.com = server:https://223.5.5.5/dns-query
+*.chinanews.com = server:https://223.5.5.5/dns-query
+youth.cn = server:https://223.5.5.5/dns-query
+sogou.com = server:https://223.5.5.5/dns-query
+*.sogou.com = server:https://223.5.5.5/dns-query
+so.com = server:https://223.5.5.5/dns-query
+*.so.com = server:https://223.5.5.5/dns-query
+360.com = server:https://223.5.5.5/dns-query
+*.360.com = server:https://223.5.5.5/dns-query
+
+# 电商 / 生活服务 / 旅游出行
+suning.com = server:https://223.5.5.5/dns-query
+*.suning.com = server:https://223.5.5.5/dns-query
+dangdang.com = server:https://223.5.5.5/dns-query
+*.dangdang.com = server:https://223.5.5.5/dns-query
+kongfz.com = server:https://223.5.5.5/dns-query
+*.kongfz.com = server:https://223.5.5.5/dns-query
+tuniu.com = server:https://223.5.5.5/dns-query
+*.tuniu.com = server:https://223.5.5.5/dns-query
+elong.com = server:https://223.5.5.5/dns-query
+*.elong.com = server:https://223.5.5.5/dns-query
+ceair.com = server:https://223.5.5.5/dns-query
+*.ceair.com = server:https://223.5.5.5/dns-query
+csair.com = server:https://223.5.5.5/dns-query
+*.csair.com = server:https://223.5.5.5/dns-query
+airchina.com = server:https://223.5.5.5/dns-query
+*.airchina.com = server:https://223.5.5.5/dns-query
+
+# 银行 / 公共服务 / 运营商
+icbc.com.cn = server:https://223.5.5.5/dns-query
+boc.cn = server:https://223.5.5.5/dns-query
+*.boc.cn = server:https://223.5.5.5/dns-query
+189.cn = server:https://223.5.5.5/dns-query
+*.189.cn = server:https://223.5.5.5/dns-query
+10086.cn = server:https://223.5.5.5/dns-query
+*.10086.cn = server:https://223.5.5.5/dns-query
+chinaunicom.com.cn = server:https://223.5.5.5/dns-query
+*.chinaunicom.com.cn = server:https://223.5.5.5/dns-query
+10099.com.cn = server:https://223.5.5.5/dns-query
+*.10099.com.cn = server:https://223.5.5.5/dns-query
