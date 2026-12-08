@@ -37,16 +37,16 @@ function get(url, callback) {
 function normalize(value) {
   return String(value || "")
     .toLowerCase()
-    .replace(/\\([^)]*\\)/g, "")
-    .replace(/[^\\p{L}\\p{N}]+/gu, " ")
+    .replace(/\([^)]*\)/g, "")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim()
-    .replace(/\\s+/g, " ");
+    .replace(/\s+/g, " ");
 }
 
 function parseLrc(lrc) {
   const lines = [];
-  const re = /^\\s*\\[(\\d{1,2}):(\\d{2})(?:[.:](\\d{1,3}))?\\](.*)$/;
-  String(lrc || "").split(/\\r?\\n/).forEach(function (line) {
+  const re = /^\s*\[(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?\](.*)$/;
+  String(lrc || "").split(/\r?\n/).forEach(function (line) {
     const match = line.match(re);
     if (!match) return;
     const fraction = match[3] || "0";
@@ -95,7 +95,7 @@ function chooseResult(results, title, artist) {
   return bestScore >= 7 ? best : null;
 }
 
-const idMatch = requestUrl.match(/\\/color-lyrics\\/v2\\/track\\/([a-zA-Z0-9]+)/);
+const idMatch = requestUrl.match(/\/color-lyrics\/v2\/track\/([a-zA-Z0-9]+)/);
 if (!idMatch) {
   finish(originalBody);
 } else {
