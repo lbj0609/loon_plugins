@@ -252,10 +252,12 @@ function handle() {
   const endpoint = requestUrl.match(
     /^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\/([A-Za-z0-9]{22})(?:\?([^#]*))?$/
   );
-  if (!endpoint || !/(?:^|&)format=json(?:&|$)/.test(endpoint[2] || "")) {
+  if (!endpoint) {
+    log("脚本已触发，但 URL 不符合 track 歌词路径：" + requestUrl);
     finish(originalBody);
     return;
   }
+  log("已捕获 Spotify track 歌词请求：" + requestUrl);
 
   const original = safeJson(originalBody);
   if (!original || !original.lyrics || typeof original.lyrics !== "object") {
