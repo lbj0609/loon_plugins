@@ -1,8 +1,14 @@
-#!name = Spotify 外部歌词（临时停用）
-#!desc = 临时停用：当前版本可能影响 Spotify 官方歌词。请勿启用旧版脚本，待修复并完成兼容性验证后再恢复。
+#!name = Spotify 外部歌词（LRCLIB）
+#!desc = 从 LRCLIB 获取外部同步歌词并注入 Spotify 歌词接口；未找到匹配歌词时保留 Spotify 原始响应。
 #!author = lbj0609
 #!homepage = https://github.com/lbj0609/loon_plugins
-#!tag = Spotify, Lyrics
+#!tag = Spotify, Lyrics, LRCLIB
 #!system = iOS,iPadOS,macOS
 #!loon_version = 3.2.0
 #!date = 2026-12-09
+
+[Mitm]
+hostname = spclient.wg.spotify.com, *.spclient.spotify.com, open.spotify.com
+
+[Script]
+http-response ^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\/ script-path=https://raw.githubusercontent.com/lbj0609/loon_plugins/main/scripts/spotify-external-lyrics.js, requires-body=true, timeout=20, tag=Spotify 外部歌词（LRCLIB）
