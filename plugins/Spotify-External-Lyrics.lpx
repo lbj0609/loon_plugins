@@ -1,5 +1,5 @@
-#!name = Spotify 外部歌词（LRCLIB）
-#!desc = 从 LRCLIB 获取外部同步歌词并注入 Spotify 歌词接口；未找到匹配歌词时保留 Spotify 原始响应。
+#!name = Spotify 外部歌词（LRCLIB 安全收窄版）
+#!desc = 仅处理 Spotify track 歌词 JSON 请求；外部歌词失败或匹配不确定时保留 Spotify 原始响应。
 #!author = lbj0609
 #!homepage = https://github.com/lbj0609/loon_plugins
 #!tag = Spotify, Lyrics, LRCLIB
@@ -11,4 +11,4 @@
 hostname = spclient.wg.spotify.com, *.spclient.spotify.com, open.spotify.com
 
 [Script]
-http-response ^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\/ script-path=https://raw.githubusercontent.com/lbj0609/loon_plugins/main/scripts/spotify-external-lyrics.js, requires-body=true, timeout=20, tag=Spotify 外部歌词（LRCLIB）
+http-response ^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\/[A-Za-z0-9]{22}\?(?:[^#]*&)?format=json(?:&|$) script-path=https://raw.githubusercontent.com/lbj0609/loon_plugins/main/scripts/spotify-external-lyrics.js, requires-body=true, timeout=20, tag=Spotify 外部歌词（LRCLIB 安全收窄版）
