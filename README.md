@@ -24,7 +24,7 @@
 - 中国大陆服务：字节跳动、抖音、哔哩哔哩、阿里系、腾讯系、京东、拼多多、美团、小红书、百度、银行支付、航旅及运营商等。
 - `.cn` 顶级域名。
 
-### Spotify 外部歌词（LRCLIB）
+### Spotify 外部歌词（LRCLIB，安全收窄版）
 
 插件：[`plugins/Spotify-External-Lyrics.lpx`](plugins/Spotify-External-Lyrics.lpx)
 
@@ -34,20 +34,21 @@
 
 `https://raw.githubusercontent.com/lbj0609/loon_plugins/main/plugins/Spotify-External-Lyrics.lpx`
 
-工作方式：
+本次修订重点是避免再次影响 Spotify 官方歌词：
 
-1. 拦截 Spotify 的 `color-lyrics/v2/track/{id}` 歌词响应。
-2. 通过 Spotify oEmbed 获取歌曲标题和艺人信息。
-3. 搜索 LRCLIB，优先选择标题、艺人匹配且包含同步歌词的结果。
-4. 将 LRC 时间轴转换为 Spotify 歌词接口使用的逐行同步格式后返回。
-5. 外部歌词请求失败、匹配不确定或没有同步歌词时，保留 Spotify 原始歌词响应。
+1. 脚本只处理 Spotify `/color-lyrics/v2/track/{22位ID}?format=json` 请求；其他格式、图片子路径和不匹配的 URL 原样透传。
+2. 原始响应必须是可解析的 JSON，且包含 `lyrics` 对象，才会继续查找外部歌词。
+3. 外部元数据或 LRCLIB 查询失败、歌词匹配不精确、LRC 解析失败时，均返回 Spotify 原始响应。
+4. 仅替换原 JSON 中的 `lyrics` 字段，保留其他顶层字段。
+5. 标题和艺人必须同时精确匹配；不再用宽松的部分匹配替换歌词。
+6. LRC 解析支持同一行多个时间标签及 `[offset:]`。
 
 启用要求与说明：
 
 - 在 Loon 中启用插件，并按提示安装 MITM 根证书、开启 HTTPS 解密。
 - 需允许解密 `spclient.wg.spotify.com`、`*.spclient.spotify.com` 和 `open.spotify.com`。
-- 外部歌词来自 LRCLIB，覆盖率取决于其曲库；当前版本只注入同步歌词，不将纯文本歌词伪装成同步歌词。
-- 本插件独立于 Spotify 去广告插件，可与其他 Spotify 插件分别启用；若其他插件也改写同一歌词接口，需避免规则冲突。
+- 外部歌词来源仍为 LRCLIB；曲库覆盖率取决于其数据。
+- 此版本已收窄拦截条件并增加失败回退，但尚未在实际 iOS / Loon / Spotify 组合上完成端到端验证。若官方歌词异常，立即停用此插件并检查 Loon 脚本日志。
 
 ## 设计说明
 
@@ -74,4 +75,4 @@ Spotify 外部歌词插件：
 
 ## 验证状态
 
-Spotify 外部歌词插件已提交文件，但尚未在实际 iOS / Loon / Spotify 版本组合上完成端到端验证。LRCLIB 曲库命中率及 Spotify 客户端对响应字段的兼容性需要实机确认。欢迎通过 Issue 提交问题。
+Spotify 外部歌词脚本已增加严格匹配、异常回退和响应结构保留逻辑，但仍需实机验证。建议先观察官方歌词是否稳定，再确认外部歌词是否能命中；不要在官方歌词未恢复时继续启用。
